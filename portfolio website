@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Login</title>
+<style>
+  /* ---------------- Base ---------------- */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f2f2f2;
+  }
+  h1, h2 {
+    text-align: center;
+  }
+  a { text-decoration: none; }
+
+  /* ---------------- Buttons ---------------- */
+  button {
+    background-color: #04AA6D;
+    color: white;
+    padding: 12px 25px;
+    margin: 8px 0;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+  button:hover { opacity: 0.9; }
+  .cancelbtn { background-color: #f44336; }
+
+  /* ---------------- Inputs ---------------- */
+  input[type=email], input[type=password] {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 20px;
+    margin: 8px auto;
+    display: block;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+  .show-password { margin: 5px auto 12px auto; display: block; max-width: 350px; font-size: 14px; }
+
+  /* ---------------- Modal ---------------- */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    padding-top: 60px;
+  }
+  .modal-content {
+    background-color: #fff;
+    margin: 5% auto 15% auto;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 10px;
+    animation: animatezoom 0.5s;
+    border: 1px solid #ddd;
+    position: relative;
+    padding: 20px 30px;
+  }
+  .close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    color: #000;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .close:hover { color: red; }
+
+  @keyframes animatezoom {
+    from { transform: scale(0); } 
+    to { transform: scale(1); }
+  }
+
+  .container { padding: 16px; text-align: center; }
+  .error-msg { color:red; font-size:14px; display:none; margin-bottom:8px; }
+
+  /* Forgot password link */
+  .psw a {
+    color: #04AA6D;
+    font-weight: bold;
+  }
+  .psw a:hover { color: #028a5e; }
+
+  /* ---------------- Portfolio Styling ---------------- */
+  body.portfolio-body { background-color: #e9ecef; margin: 0; padding:0; scroll-behavior: smooth; }
+  .navbar {
+    background-color: #04AA6D;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .navbar a {
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    border-radius: 5px;
+    margin: 5px;
+  }
+  .navbar a:hover { background-color: #ddd; color: black; }
+
+  .portfolio-section {
+    margin: 20px auto;
+    max-width: 900px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .portfolio-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+  }
+  .portfolio-section h3 { color: #04AA6D; margin-bottom: 15px; }
+  .portfolio-section ul { list-style-type: disc; padding-left: 20px; }
+
+  @media(max-width:600px){
+    .navbar a { padding: 10px 14px; font-size: 14px; }
+    .portfolio-section { padding: 15px; margin: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<h2>Portfolio Login</h2>
+<div style="text-align:center;">
+  <button onclick="document.getElementById('loginModal').style.display='block'">Login</button>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+  <form class="modal-content" onsubmit="return handleLogin(event)">
+    <span onclick="document.getElementById('loginModal').style.display='none'" class="close">&times;</span>
+    <div class="container">
+      <div class="error-msg" id="errorMsg"></div>
+
+      <label for="uname"><b>Email</b></label>
+      <input type="email" id="uname" placeholder="Enter Email" required>
+
+      <label for="psw"><b>Password</b></label>
+      <input type="password" id="psw" placeholder="Enter Password" required>
+
+      <div class="show-password">
+        <input type="checkbox" id="showPass" onclick="togglePassword()"> Show Password
+      </div>
+
+      <label>
+        <input type="checkbox" id="rememberMe"> Remember me
+      </label>
+
+      <button type="submit">Login</button>
+    </div>
+
+    <div class="container" style="background-color:#f1f1f1;">
+      <button type="button" class="cancelbtn" onclick="document.getElementById('loginModal').style.display='none'">Cancel</button>
+      <span class="psw"><a href="#">Forgot password?</a></span>
+    </div>
+  </form>
+</div>
+
+<script>
+  const modal = document.getElementById('loginModal');
+
+  window.onclick = function(event) {
+    if(event.target == modal) modal.style.display = "none";
+  }
+
+  function togglePassword() {
+    const pass = document.getElementById('psw');
+    pass.type = pass.type === 'password' ? 'text' : 'password';
+  }
+
+  function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('uname').value.trim();
+    const password = document.getElementById('psw').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+
+    // Email format validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email)) {
+      errorMsg.textContent = "Please enter a valid email address.";
+      errorMsg.style.display = "block";
+      return false;
+    }
+
+    // Password cannot be empty
+    if(password === "") {
+      errorMsg.textContent = "Password cannot be empty.";
+      errorMsg.style.display = "block";
+      return false;
+    }
+
+    // Hide modal
+    modal.style.display = "none";
+
+    // Show portfolio
+    document.body.className = "portfolio-body";
+    document.body.innerHTML = `
+      <div class="navbar">
+        <a href="#about">About Me</a>
+        <a href="#education">Education</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <h1 style="text-align:center; margin-top:20px;">Welcome ${email}!</h1>
+
+      <div id="about" class="portfolio-section">
+        <h3>About Me</h3>
+        <p>Energetic and detail-oriented B.E graduate eager to apply theoretical knowledge in a practical setting. Proficient in Computer Science, seeking an internship opportunity to further develop skills while contributing to the success of a dynamic team. Excellent communication skills and a strong work ethic, coupled with a passion for continuous learning and growth.</p>
+      </div>
+
+      <div id="education" class="portfolio-section">
+        <h3>Education</h3>
+        <ul>
+          <li>Bachelor's in Computer Science</li>
+          <li>College: Hindusthan Institute of Technology</li>
+          <li>CGPA: 9.18</li>
+        </ul>
+      </div>
+
+      <div id="internships" class="portfolio-section">
+        <h3>Internships</h3>
+        <ul>
+          <li>Internet of Things - NoviTech, Coimbatore.</li>
+		  <li>Content Writing - Visaithalam Academy, Coimbatore.</li>
+		  <li>Technical Content Writing - Cartrabbit Solutions, Coimbatore.</li>
+        </ul>
+      </div>
+
+      <div id="skills" class="portfolio-section">
+        <h3>Skills</h3>
+        <ul>
+          <li>HTML, CSS, JavaScript</li>
+          <li>Java, Python, SQL</li>
+          <li>Cybersecurity</li>
+        </ul>
+      </div>
+
+      <div id="projects" class="portfolio-section">
+        <h3>Projects</h3>
+        <ul>
+          <li>Interactive To-Do App</li>
+          <li>Portfolio Website</li>
+          <li>Heart Disease Prediction using AI&ML Algorithms</li>
+          <li>Chronic connect - A Healthcare App</li>
+        </ul>
+      </div>
+
+      <div id="contact" class="portfolio-section" style="text-align:center;">
+        <p>Contact: <a href="mailto:yourmail@example.com">rbsrinithi04@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/srinithi-radhakrishnan-7b9584255/" target="_blank">LinkedIn</a><br></p>
+        <p>GitHub: <a href="https://github.com/rbsrinithi04" target="_blank">GitHub</a><br></p>
+        <p>Resume: <a href="https://drive.google.com/file/d/17acvXo6IX4vA5rO18P2gjrvLWwMwS4zp/view?usp=drive_link" target="_blank">Resume</a></p>
+      </div>
+    `;
+    return false;
+  }
+</script>
+
+</body>
+</html>
